@@ -21,11 +21,13 @@ export function pickParts(css, parts) {
 /**
  * esbuild plugin. Renames the kit's classes to `<prefix>-…` and writes one
  * stylesheet: the kit's styles first, then the plugin's own, so the plugin wins.
+ * `styles` can be a list, for a library's stylesheet to go before the plugin's.
  * A small plugin can list the `parts` whose styles it needs.
  */
 export function uiKit({ prefix, styles, outStyles = "styles.css", parts }) {
 	if (!/^[a-z][a-z0-9]*$/.test(prefix ?? "")) throw new Error("uiKit needs a short lowercase prefix");
 	const kitStyles = path.join(src, "styles.css");
+	const own = [styles].flat();
 	return {
 		name: "obsidian-ui-kit",
 		setup(build) {
@@ -37,15 +39,16 @@ export function uiKit({ prefix, styles, outStyles = "styles.css", parts }) {
 					contents: applyPrefix(await readFile(args.path, "utf8"), prefix),
 					loader: args.path.endsWith("x") ? "tsx" : "ts",
 					// Rebuild in watch mode when only a stylesheet changed.
-					watchFiles: [args.path, kitStyles, path.resolve(styles)],
+					watchFiles: [args.path, kitStyles, ...own.map((f) => path.resolve(f))],
 				};
 			});
 			build.onEnd(async (result) => {
 				if (result.errors.length) return;
-				const [kit, own] = await Promise.all([readFile(kitStyles, "utf8"), readFile(styles, "utf8")]);
+				const kit = await readFile(kitStyles, "utf8");
+				const rest = await Promise.all(own.map((f) => readFile(f, "utf8")));
 				await writeFile(
 					outStyles,
-					`/* Generated. Edit ${styles}, or obsidian-ui-kit for the shared parts. */\n\n${applyPrefix(parts ? pickParts(kit, parts) : kit, prefix)}\n${own}`,
+					`/* Generated. Edit ${own[own.length - 1]}, or obsidian-ui-kit for the shared parts. */\n\n${applyPrefix(parts ? pickParts(kit, parts) : kit, prefix)}\n${rest.join("\n")}`,
 				);
 			});
 		},
