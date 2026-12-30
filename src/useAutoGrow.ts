@@ -8,7 +8,17 @@ export function useAutoGrow(ref: RefObject<HTMLTextAreaElement | null>, deps: re
 	useLayoutEffect(() => {
 		const el = ref.current;
 		if (!el) return;
-		el.style.height = "auto";
-		el.style.height = `${el.scrollHeight + extra}px`;
+		let width = -1;
+		const fit = () => {
+			// In a closed side panel or a background tab everything measures 0. Wait until it's shown.
+			if (!el.clientWidth) return;
+			width = el.clientWidth;
+			el.style.height = "auto";
+			el.style.height = `${el.scrollHeight + extra}px`;
+		};
+		fit();
+		const watch = new ResizeObserver(() => el.clientWidth !== width && fit());
+		watch.observe(el);
+		return () => watch.disconnect();
 	}, deps);
 }
