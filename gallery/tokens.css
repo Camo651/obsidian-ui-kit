@@ -1,0 +1,65 @@
+/* Obsidian UI kit — generated from tokens.json */
+:root, [data-theme="light"] {
+  --background-primary: #ffffff;
+  --background-primary-alt: #fafafa;
+  --background-secondary: #f6f6f6;
+  --background-modifier-border: #e0e0e0;
+  --background-modifier-border-hover: #d4d4d4;
+  --background-modifier-hover: rgba(0,0,0,0.067);
+  --background-modifier-form-field: #ffffff;
+  --interactive-normal: #ffffff;
+  --text-normal: #222222;
+  --text-muted: #5c5c5c;
+  --text-faint: #ababab;
+  --text-on-accent: #ffffff;
+  --text-accent: #146665;
+  --interactive-accent: #146665;
+  --color-red: #e93147;
+  --color-orange: #ec7500;
+  --color-green: #08b94e;
+  --color-blue: #086ddd;
+  --color-purple: #7852ee;
+  --shadow-s: 0 2px 8px rgba(0,0,0,0.12);
+  --shadow-l: 0 12px 40px rgba(0,0,0,0.18);
+  --input-shadow: inset 0 0 0 1px rgba(0,0,0,0.12);
+}
+[data-theme="dark"] {
+  --background-primary: #1e1e1e;
+  --background-primary-alt: #242424;
+  --background-secondary: #262626;
+  --background-modifier-border: #363636;
+  --background-modifier-border-hover: #3f3f3f;
+  --background-modifier-hover: rgba(255,255,255,0.067);
+  --background-modifier-form-field: #242424;
+  --interactive-normal: #363636;
+  --text-normal: #dadada;
+  --text-muted: #b3b3b3;
+  --text-faint: #666666;
+  --text-on-accent: #ffffff;
+  --text-accent: #146665;
+  --interactive-accent: #146665;
+  --color-red: #fb464c;
+  --color-orange: #e9973f;
+  --color-green: #44cf6e;
+  --color-blue: #027aff;
+  --color-purple: #a882ff;
+  --shadow-s: 0 2px 8px rgba(0,0,0,0.4);
+  --shadow-l: 0 12px 40px rgba(0,0,0,0.5);
+  --input-shadow: inset 0 0 0 1px rgba(255,255,255,0.06);
+}
+:root {
+  --size-4-1: 4px;
+  --size-4-2: 8px;
+  --size-4-3: 12px;
+  --size-4-4: 16px;
+  --size-4-6: 24px;
+  --size-4-8: 32px;
+  --size-2-2: 4px;
+  --font-ui-smaller: 12px;
+  --font-ui-small: 13px;
+  --font-ui-medium: 15px;
+  --radius-s: 4px;
+  --input-radius: 5px;
+  --radius-m: 8px;
+  --radius-l: 12px;
+}

@@ -1,0 +1,12 @@
+{
+  "name": "obsidian-ui-kit-gallery",
+  "private": true,
+  "scripts": {
+    "build": "node build.mjs",
+    "shots": "node shots.cjs"
+  },
+  "dependencies": {
+    "moment": "^2.30.1",
+    "playwright": "*"
+  }
+}

@@ -1,0 +1,75 @@
+# Obsidian UI kit
+
+The parts my Obsidian plugins share. Pictures of every part, in every state, are in the [gallery](https://claude.ai/artifact/Ns3Qr4ztPfD9tajyBLsMRL).
+
+It is a library, not a plugin. Each plugin pins a version and bundles its own copy, so updating the kit never changes a plugin until that plugin asks for it.
+
+## Use it
+
+```sh
+npm install github:Camo651/obsidian-ui-kit#v0.1.0
+```
+
+Add the build helper to `esbuild.config.mjs`:
+
+```js
+import { uiKit } from "obsidian-ui-kit/build";
+
+plugins: [uiKit({ prefix: "ccb", styles: "src/styles.css" })],
+```
+
+It does two things:
+
+- Swaps the kit's `uik-` class names for the plugin's own prefix, so two plugins never fight over styles.
+- Writes `styles.css`: the kit's styles, then the plugin's from `src/styles.css`. The root `styles.css` is generated, so keep it out of git.
+
+Then import what you need:
+
+```tsx
+import { FieldList, LabeledField, Tabs } from "obsidian-ui-kit";
+```
+
+A plugin without React can still use `obsidian-ui-kit/haptics`.
+
+## What's in it
+
+| Part | What it is |
+|---|---|
+| `Icon`, `Toggle` | A Lucide icon at text size; an on/off switch |
+| `SegmentedPicker` | Pick one of two to four options |
+| `Tabs` | Views of the same page, with counts |
+| `FieldList`, `LabeledField` | Labelled values, beside or `stacked` |
+| `SettingRow` | A row on a settings screen |
+| `StatusPill`, `ProgressBar` | A dot and a word; a thin bar |
+| `ShowMore` | The first few, a link for the rest, a line for none |
+| `HoldMenu`, `CascadeMenu` | One list of entries: `HoldMenu` for touch, `CascadeMenu` for a mouse |
+| `Calendar`, `DatePicker` | A month grid; a chip that opens it |
+| `PresetPicker` | A chip that opens quick values and a box |
+| `ConfirmDialog`, `NameDialog` | Ask before destroying; ask for a name |
+| `dockAsDrawer`, `wantsDrawer` | Turn any dialog into a bottom sheet on a phone |
+| `Popover`, `ValueChip` | What the pickers are built from |
+| `useAutoGrow`, `mountRoot`, `swallowGesture`, `tick`, `bump` | Growing text boxes, React in Obsidian, presses, vibration |
+
+## Adding a part
+
+A part moves here when a second plugin needs it. Until then it stays where it is.
+
+- Nothing in here may know about tasks, projects or any plugin's data. Take what you need as props.
+- Class names start with `uik-`. Colours, sizes and radii come from Obsidian's variables.
+- Run `npm run check`.
+
+## Checking nothing moved
+
+The gallery draws each part from real source, next to clones of the three plugins:
+
+```sh
+cd gallery && npm install
+npm run build -- before && npm run shots -- before
+# make the change
+npm run build -- after && npm run shots -- after
+npm run shots -- before after
+```
+
+## Releasing
+
+Change the version in `package.json`, merge, then tag that commit `vX.Y.Z`. Each plugin moves to it by changing the tag in its own `package.json`.
