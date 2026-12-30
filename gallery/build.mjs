@@ -56,7 +56,9 @@ await esbuild.build({
 						? undefined
 						: build.resolve(a.path, { kind: a.kind, resolveDir: TASKS, pluginData: "done" }),
 				);
-				build.onResolve({ filter: /^obsidian-ui-kit$/ }, () => ({ path: path.resolve(here, "../src/index.ts") }));
+				build.onResolve({ filter: /^obsidian-ui-kit(\/dom)?$/ }, (a) => ({
+					path: path.resolve(here, a.path.endsWith("/dom") ? "../src/dom.ts" : "../src/index.ts"),
+				}));
 				build.onResolve({ filter: /^obsidian$/ }, () => ({ path: path.join(here, "obsidian-stub.ts") }));
 				build.onResolve({ filter: /^obsidian-daily-notes-interface$/ }, () => ({ path: path.join(here, "daily-notes-stub.ts") }));
 				build.onResolve({ filter: /^(ccb|oqa|dnc)\// }, (a) => {
@@ -86,6 +88,8 @@ const body = fs
 fs.writeFileSync(js, `/* @ds-bundle: ${JSON.stringify(header)} */\n${body}`);
 fs.writeFileSync(path.join(out, "names.json"), JSON.stringify(names));
 
-const sheets = [path.join(here, "base.css"), path.join(out, "tasks.css"), path.join(CALENDAR, "styles.css"), path.join(QUICK, "styles.css"), path.join(here, "frame.css")];
+// The calendar plugin gets its own prefix in real life. Here it borrows the task plugin's copy of the kit.
+fs.copyFileSync(path.join(CALENDAR, "src/styles.css"), path.join(out, "calendar.css"));
+const sheets = [path.join(here, "base.css"), path.join(out, "tasks.css"), path.join(out, "calendar.css"), path.join(QUICK, "styles.css"), path.join(here, "frame.css")];
 fs.writeFileSync(path.join(out, `${tag}.css`), sheets.map((f) => fs.readFileSync(f, "utf8")).join("\n"));
 console.log(`${names.length} components in out/${tag}.js`);
