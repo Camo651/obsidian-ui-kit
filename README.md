@@ -29,14 +29,24 @@ Then import what you need:
 import { FieldList, LabeledField, Tabs } from "obsidian-ui-kit";
 ```
 
-A plugin without React can still use `obsidian-ui-kit/haptics`.
+### Without React
+
+A small plugin can import from `obsidian-ui-kit/dom`, which never pulls React in: the calendar, popovers, dialogs, the drawer, dates, presses and vibration. List the `parts` whose styles it needs, named as in the comments in `src/styles.css`:
+
+```js
+uiKit({ prefix: "dnc", styles: "src/styles.css", parts: ["Icon", "Popover and calendar"] })
+```
 
 ## What's in it
 
 | Part | What it is |
 |---|---|
+| `Button`, `TextButton`, `IconButton` | Buttons, all reachable by keyboard |
+| `Chip`, `ChipRow`, `Tag` | A value to change or clear; one of several |
 | `Icon`, `Toggle` | A Lucide icon at text size; an on/off switch |
 | `SegmentedPicker` | Pick one of two to four options |
+| `EditableTitle`, `InlineNote`, `SearchBox` | Text you click to edit; a search field |
+| `Section`, `SectionHead`, `SidePanel` | Headings with counts, foldable; the sidebar's shell |
 | `Tabs` | Views of the same page, with counts |
 | `FieldList`, `LabeledField` | Labelled values, beside or `stacked` |
 | `SettingRow` | A row on a settings screen |
@@ -48,7 +58,8 @@ A plugin without React can still use `obsidian-ui-kit/haptics`.
 | `ConfirmDialog`, `NameDialog` | Ask before destroying; ask for a name |
 | `dockAsDrawer`, `wantsDrawer` | Turn any dialog into a bottom sheet on a phone |
 | `Popover`, `ValueChip` | What the pickers are built from |
-| `useAutoGrow`, `mountRoot`, `swallowGesture`, `tick`, `bump` | Growing text boxes, React in Obsidian, presses, vibration |
+| `useAutoGrow`, `mountRoot`, `pressable`, `swallowGesture` | Growing text boxes, React in Obsidian, presses |
+| `tick`, `bump`, `thud` | Vibration, light to strong |
 
 ## Adding a part
 

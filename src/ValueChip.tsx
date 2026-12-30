@@ -1,5 +1,5 @@
 import { type ReactNode, useCallback, useRef, useState } from "react";
-import { Icon } from "./Icon";
+import { Chip } from "./Chip";
 import { Popover } from "./Popover";
 
 /** A small value that opens a popover when pressed. DatePicker and PresetPicker are built on it. */
@@ -24,14 +24,14 @@ export function ValueChip({
 	const close = useCallback(() => setOpen(false), []);
 	return (
 		<>
-			<span
+			<Chip
 				ref={ref}
-				className={"uik-chip" + (text == null ? " is-empty" : "") + (tone === "warn" ? " is-warn" : "")}
+				icon={icon}
+				text={text}
+				placeholder={placeholder}
+				tone={tone}
 				onClick={() => setOpen((o) => !o)}
-			>
-				<Icon name={icon} />
-				<span>{text ?? placeholder}</span>
-			</span>
+			/>
 			{open && ref.current && (
 				<Popover anchor={ref.current} className={popoverClass} onClose={close}>
 					{children(close)}

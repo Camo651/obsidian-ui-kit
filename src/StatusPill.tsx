@@ -1,6 +1,5 @@
 import type { ReactNode } from "react";
-
-export type Tone = "muted" | "faint" | "blue" | "green" | "orange" | "purple" | "red";
+import type { Tone } from "./tone";
 
 /** A coloured dot and a word. Always pass the word: colour alone is not enough. */
 export function StatusPill({
@@ -18,12 +17,4 @@ export function StatusPill({
 			{children}
 		</span>
 	);
-}
-
-/** The same pill for places React does not reach, like a search picker's rows. */
-export function createStatusPill(parent: HTMLElement, text: string, tone: Tone = "muted"): HTMLElement {
-	const pill = parent.createSpan({ cls: `uik-pill is-${tone}` });
-	pill.createSpan({ cls: "uik-pill-dot" });
-	pill.createSpan({ text });
-	return pill;
 }

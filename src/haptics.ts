@@ -1,5 +1,6 @@
 const TICK_MS = 4;
 const BUMP_MS = 8;
+const THUD_MS = 100;
 const TICK_GAP_MS = 35;
 
 type CapHaptics = {
@@ -33,4 +34,10 @@ export function tick(): void {
 export function bump(): void {
 	lastTick = performance.now();
 	buzz(BUMP_MS, (h) => void h.impact?.({ style: "LIGHT" }).catch(() => undefined));
+}
+
+/** A long buzz, for something that has just been armed or can no longer be taken back. */
+export function thud(): void {
+	lastTick = performance.now();
+	buzz(THUD_MS, (h) => void h.impact?.({ style: "HEAVY" }).catch(() => undefined));
 }

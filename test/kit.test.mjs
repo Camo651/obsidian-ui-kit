@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readdirSync, readFileSync } from "node:fs";
 import { test } from "node:test";
-import { applyPrefix } from "../build.mjs";
+import { applyPrefix, pickParts } from "../build.mjs";
 
 const read = (f) => readFileSync(new URL(`../src/${f}`, import.meta.url), "utf8");
 const css = read("styles.css");
@@ -28,4 +28,23 @@ test("every styled part is used by the code", () => {
 
 test("colours come from Obsidian", () => {
 	assert.deepEqual(css.match(/#[0-9a-f]{3,8}\b/gi) ?? [], []);
+});
+
+test("a small plugin can take only some styles", () => {
+	const some = pickParts(css, ["Popover and calendar"]);
+	assert.match(some, /\.uik-pop-day/);
+	assert.doesNotMatch(some, /\.uik-tab/);
+	assert.throws(() => pickParts(css, ["Nope"]), /Nope/);
+});
+
+test("the React-free entry never reaches React", () => {
+	const seen = new Set();
+	const visit = (file) => {
+		if (seen.has(file)) return;
+		seen.add(file);
+		const text = read(file);
+		assert.doesNotMatch(text, /from "react/, `${file} imports React`);
+		for (const [, next] of text.matchAll(/from "\.\/(\w+)"/g)) visit(`${next}.ts`);
+	};
+	visit("dom.ts");
 });

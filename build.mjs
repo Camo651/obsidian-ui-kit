@@ -9,11 +9,21 @@ export function applyPrefix(text, prefix) {
 	return text.replace(/\buik-/g, `${prefix}-`);
 }
 
+/** Keep only the named parts of the kit's stylesheet: the text in its section comments. */
+export function pickParts(css, parts) {
+	const sections = css.split(/^(?=\/\* [A-Z][^\n]* \*\/$)/m);
+	const name = (section) => /^\/\* (.*) \*\/$/m.exec(section)?.[1];
+	const missing = parts.filter((p) => !sections.some((s) => name(s) === p));
+	if (missing.length) throw new Error(`No such part of the kit's styles: ${missing.join(", ")}`);
+	return sections.filter((s) => parts.includes(name(s))).join("");
+}
+
 /**
  * esbuild plugin. Renames the kit's classes to `<prefix>-…` and writes one
  * stylesheet: the kit's styles first, then the plugin's own, so the plugin wins.
+ * A small plugin can list the `parts` whose styles it needs.
  */
-export function uiKit({ prefix, styles, outStyles = "styles.css" }) {
+export function uiKit({ prefix, styles, outStyles = "styles.css", parts }) {
 	if (!/^[a-z][a-z0-9]*$/.test(prefix ?? "")) throw new Error("uiKit needs a short lowercase prefix");
 	const kitStyles = path.join(src, "styles.css");
 	return {
@@ -35,7 +45,7 @@ export function uiKit({ prefix, styles, outStyles = "styles.css" }) {
 				const [kit, own] = await Promise.all([readFile(kitStyles, "utf8"), readFile(styles, "utf8")]);
 				await writeFile(
 					outStyles,
-					`/* Generated. Edit ${styles}, or obsidian-ui-kit for the shared parts. */\n\n${applyPrefix(kit, prefix)}\n${own}`,
+					`/* Generated. Edit ${styles}, or obsidian-ui-kit for the shared parts. */\n\n${applyPrefix(parts ? pickParts(kit, parts) : kit, prefix)}\n${own}`,
 				);
 			});
 		},

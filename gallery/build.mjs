@@ -19,8 +19,7 @@ const esbuild = createRequire(path.join(TASKS, "package.json"))("esbuild");
 const roots = { ccb: path.join(TASKS, "src"), oqa: QUICK, dnc: CALENDAR };
 // Parts that are private to their file, shown in the gallery all the same.
 const hidden = {
-	"TaskPanel.tsx": ["ReasonField", "TaskView"],
-	"Home.tsx": ["Section"],
+	"TaskPanel.tsx": ["TaskView"],
 	"WeeklyReview.tsx": ["Block"],
 	"NoteTimeline.tsx": ["CommentCard", "CommentBox", "EventRow"],
 	"ProjectPage.tsx": ["PageTitle"],
