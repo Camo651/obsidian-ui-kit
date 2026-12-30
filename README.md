@@ -2,12 +2,12 @@
 
 The parts my Obsidian plugins share. Pictures of every part, in every state, are in the [gallery](https://claude.ai/artifact/Ns3Qr4ztPfD9tajyBLsMRL).
 
-It is a library, not a plugin. Each plugin pins a version and bundles its own copy, so updating the kit never changes a plugin until that plugin asks for it.
+It is a library, not a plugin. Each plugin pins an exact commit and bundles its own copy, so updating the kit never changes a plugin until that plugin asks for it.
 
 ## Use it
 
 ```sh
-npm install github:Camo651/obsidian-ui-kit#v0.1.0
+npm install --legacy-peer-deps github:Camo651/obsidian-ui-kit#<commit>
 ```
 
 Add the build helper to `esbuild.config.mjs`:
@@ -72,4 +72,4 @@ npm run shots -- before after
 
 ## Releasing
 
-Change the version in `package.json`, merge, then tag that commit `vX.Y.Z`. Each plugin moves to it by changing the tag in its own `package.json`.
+Change the version in `package.json` and merge. A plugin moves to it by installing the new commit, with the command at the top.
